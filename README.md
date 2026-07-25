@@ -1,29 +1,29 @@
 # FlowCut — Asynchronous Video Production System
 
-FlowCut là hệ thống quản lý quy trình sản xuất video bất đồng bộ (Asynchronous Video Production Pipeline) dựa trên mô hình State Machine Engine. Hệ thống đóng gói tài nguyên, lưu trữ lịch sử bối cảnh (Context Payload) và tự động hóa quá trình chuyển giao công việc giữa các ca làm việc.
+FlowCut is an asynchronous video production pipeline management system built on a State Machine Engine model. It encapsulates resources, stores context history (Context Payload), and automates work handover between shifts.
 
 ---
 
-## 🏗️ Cấu Trúc Dự Án Standard Laravel
+## 🏗️ Project Structure (Standard Laravel)
 
-Dự án được xây dựng theo kiến trúc Laravel App tiêu chuẩn, tích hợp sẵn React TypeScript ở tầng Frontend Engine:
+The project follows a standard Laravel application architecture with React TypeScript integrated at the Frontend layer:
 
 ```
 flowcut/
 ├── app/                  # Business Logic, Controllers, Models, Enums & State Machine Services
-├── config/               # Cấu hình hệ thống
+├── config/               # System configuration
 ├── database/             # Migrations, Seeders & Factories
-│   └── migrations/       # Schema cho projects, state_histories, shots...
-├── public/               # Asset công khai sau khi build
+│   └── migrations/       # Schema for projects, state_histories, shots...
+├── public/               # Public assets after build
 ├── resources/            # Frontend Source Code
 │   ├── js/               # React TypeScript Codebase
 │   │   ├── Components/   # React Components (HandoverCard, KanbanBoard, ShiftModal...)
 │   │   ├── Pages/        # React Pages (Dashboard, ProjectDetail...)
 │   │   ├── Types/        # TypeScript Definitions (ProjectState, ContextPayload...)
-│   │   └── app.tsx       # Entry point cho React App
-│   └── views/            # Blade template chính (app.blade.php)
+│   │   └── app.tsx       # React App entry point
+│   └── views/            # Main Blade template (app.blade.php)
 ├── routes/
-│   ├── api.php           # API Endpoints cho React Frontend
+│   ├── api.php           # API Endpoints for React Frontend
 │   └── web.php           # Web Routes (Render Blade Entry Point)
 ├── .env.example
 ├── composer.json         # PHP Dependencies
@@ -34,7 +34,7 @@ flowcut/
 
 ---
 
-## 🛠️ Công Nghệ Sử Dụng (Tech Stack)
+## 🛠️ Tech Stack
 
 | Layer | Technology |
 |---|---|
@@ -47,9 +47,9 @@ flowcut/
 
 ---
 
-## 🚀 Hướng Dẫn Cài Đặt & Khởi Chạy (Getting Started)
+## 🚀 Getting Started
 
-### Yêu Cầu Hệ Thống (Prerequisites)
+### Prerequisites
 
 - **PHP**: >= 8.2
 - **Composer**: >= 2.x
@@ -58,27 +58,27 @@ flowcut/
 
 ---
 
-## 📌 Luồng Vận Hành Trạng Thái (State Machine Workflow)
+## 📌 State Machine Workflow
 
-Mỗi dự án Video sẽ dịch chuyển tuần tự qua các Trạng Thái (States) khách quan. Mỗi lần dịch chuyển bắt buộc phải gắn kèm Bối Cảnh (Context Payload):
+Each video project transitions sequentially through objective States. Every state transition must include a Context Payload:
 
 ```
 [DRAFT]
   │
-  ├──► [SCRIPT_READY]          (Xong Kịch bản + Voiceover + 120 Prompts)
-  ├──► [GEN_IMAGE_DAY_1]       (Hoàn thành 40/120 ảnh AI đầu tiên)
-  ├──► [GEN_IMAGE_DAY_2]       (Hoàn thành 80/120 ảnh AI)
-  ├──► [GEN_IMAGE_DAY_3]       (Hoàn thành 120/120 ảnh AI - Assets Ready)
-  ├──► [EDITING_SUBTITLE]      (Khớp Audio Timeline + Ghép Phụ đề)
-  ├──► [REVIEWING]             (Kiểm duyệt bản Render Nháp)
-  └──► [PUBLISHED]             (Đã xuất file Final / Đăng tải YouTube)
+  ├──► [SCRIPT_READY]          (Script + Voiceover + 120 Prompts complete)
+  ├──► [GEN_IMAGE_DAY_1]       (First 40/120 AI images complete)
+  ├──► [GEN_IMAGE_DAY_2]       (80/120 AI images complete)
+  ├──► [GEN_IMAGE_DAY_3]       (120/120 AI images complete — Assets Ready)
+  ├──► [EDITING_SUBTITLE]      (Audio Timeline sync + Subtitle overlay)
+  ├──► [REVIEWING]             (Draft render review)
+  └──► [PUBLISHED]             (Final file exported / Uploaded to YouTube)
 ```
 
 ---
 
-## 📋 Cấu Trúc Bối Cảnh Bàn Giao (Context Payload Schema)
+## 📋 Context Payload Schema
 
-Khi người vận hành (Operator) hoàn thành ca làm việc và bấm nút **Nộp Ca (Submit Shift)**, hệ thống sẽ lưu vết cấu trúc dữ liệu JSON vào bảng `state_histories`:
+When an operator completes a shift and clicks **Submit Shift**, the system records the following JSON structure into the `state_histories` table:
 
 ```json
 {
@@ -87,34 +87,34 @@ Khi người vận hành (Operator) hoàn thành ca làm việc và bấm nút *
   "to_state": "GEN_IMAGE_DAY_2",
   "time_spent_minutes": 60,
   "context_payload": {
-    "work_done": "Đã tạo xong 40 ảnh từ Shot_01 đến Shot_40 bằng Leonardo.ai",
+    "work_done": "Generated 40 images from Shot_01 to Shot_40 using Leonardo.ai",
     "output_url": "https://drive.google.com/drive/folders/xyz...",
-    "notes_for_next": "Nhân vật chính đang giữ style Anime XL. Đoạn Shot 12 bị lỗi tay trái đã fix lại ở file Shot_12_v2.png. Ca sau bắt đầu từ Prompt số 41."
+    "notes_for_next": "Main character is using Anime XL style. Shot_12 had a left-hand error, fixed in Shot_12_v2.png. Next shift starts from Prompt #41."
   }
 }
 ```
 
 ---
 
-## 📡 Danh Sách API Cốt Lõi (API Endpoints Overview)
+## 📡 Core API Endpoints
 
-| Method | Endpoint | Mô Tả |
+| Method | Endpoint | Description |
 |---|---|---|
-| `GET` | `/api/v1/projects` | Lấy danh sách dự án (Kanban / List View) |
-| `POST` | `/api/v1/projects` | Khởi tạo dự án video mới |
-| `GET` | `/api/v1/projects/{id}` | Chi tiết dự án + Bối cảnh ca làm việc gần nhất |
-| `POST` | `/api/v1/projects/{id}/claim` | Nhận ca làm việc (Lock task chống đụng hàng) |
-| `POST` | `/api/v1/projects/{id}/shift-submit` | Nộp ca, lưu Context Payload và Chuyển Trạng Thái |
-| `GET` | `/api/v1/projects/{id}/histories` | Xem toàn bộ nhật ký bàn giao (State Logs / Timeline) |
+| `GET` | `/api/v1/projects` | List all projects (Kanban / List View) |
+| `POST` | `/api/v1/projects` | Create a new video project |
+| `GET` | `/api/v1/projects/{id}` | Project detail + latest shift context |
+| `POST` | `/api/v1/projects/{id}/claim` | Claim a shift (task lock to prevent conflicts) |
+| `POST` | `/api/v1/projects/{id}/shift-submit` | Submit shift, save Context Payload and transition state |
+| `GET` | `/api/v1/projects/{id}/histories` | View full handover log (State Logs / Timeline) |
 
 ---
 
-## 📦 Build Cho Production
+## 📦 Production Build
 
-Khi triển khai lên server thật (Ubuntu / VPS):
+When deploying to a live server (Ubuntu / VPS):
 
 ```bash
-# 1. Build assets frontend bằng Vite
+# 1. Build frontend assets with Vite
 npm run build
 
 # 2. Optimize Laravel
@@ -125,6 +125,6 @@ php artisan view:cache
 
 ---
 
-## 📄 Giấy Phép (License)
+## 📄 License
 
-Dự án này được bảo hộ theo giấy phép **MIT License**. Chi tiết xem tại file `LICENSE`.
+This project is protected under the **MIT License**. See the `LICENSE` file for details.
