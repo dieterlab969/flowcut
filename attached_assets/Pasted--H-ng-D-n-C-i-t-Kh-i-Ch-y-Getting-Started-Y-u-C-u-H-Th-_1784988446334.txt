@@ -1,0 +1,45 @@
+🚀 Hướng Dẫn Cài Đặt & Khởi Chạy (Getting Started)Yêu Cầu Hệ Thống (Prerequisites)PHP: >= 8.2Composer: >= 2.xNode.js: >= 18.x & npm / pnpmDatabase: MySQL / PostgreSQLCác Bước Cài Đặt (Setup Steps)1. Clone Repository & Cài Đặt DependenciesBash# Clone dự án
+git clone https://github.com/your-username/flowcut.git
+cd flowcut
+
+# Cài đặt PHP dependencies
+composer install
+
+# Cài đặt Node.js dependencies
+npm install
+2. Cấu Hình Môi Trường (.env)Bash# Tạo file .env từ file mẫu
+cp .env.example .env
+
+# Tạo Application Key
+php artisan key:generate
+Mở file .env và cập nhật thông tin Database:Đoạn mãDB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=flowcut_db
+DB_USERNAME=root
+DB_PASSWORD=your_password
+3. Migration & SeederBash# Khởi tạo bảng dữ liệu và dữ liệu mẫu
+php artisan migrate --seed
+4. Chạy Môi Trường Phát Triển (Development)Để ứng dụng hoạt động, bạn cần mở 2 cửa sổ Terminal:Terminal 1: Chạy Laravel Backend ServerBashphp artisan serve
+🌐 Server chạy tại: [http://127.0.0.1:8000](http://127.0.0.1:8000)Terminal 2: Chạy Vite Dev Server (Hot Module Replacement cho React TS)Bashnpm run dev
+📌 Luồng Vận Hành Trạng Thái (State Machine Workflow)Mỗi dự án Video sẽ dịch chuyển tuần tự qua các Trạng Thái (States) khách quan. Mỗi lần dịch chuyển bắt buộc phải gắn kèm Bối Cảnh (Context Payload):Plaintext[DRAFT] 
+  │ 
+  ├──► [SCRIPT_READY]          (Xong Kịch bản + Voiceover + 120 Prompts)
+  ├──► [GEN_IMAGE_DAY_1]       (Hoàn thành 40/120 ảnh AI đầu tiên)
+  ├──► [GEN_IMAGE_DAY_2]       (Hoàn thành 80/120 ảnh AI)
+  ├──► [GEN_IMAGE_DAY_3]       (Hoàn thành 120/120 ảnh AI - Assets Ready)
+  ├──► [EDITING_SUBTITLE]      (Khớp Audio Timeline + Ghép Phụ đề)
+  ├──► [REVIEWING]             (Kiểm duyệt bản Render Nháp)
+  └──► [PUBLISHED]             (Đã xuất file Final / Đăng tải YouTube)
+📋 Cấu Trúc Bối Cảnh Bàn Giao (Context Payload Schema)Khi người vận hành (Operator) hoàn thành ca làm việc và bấm nút Nộp Ca (Submit Shift), hệ thống sẽ lưu vết cấu trúc dữ liệu JSON vào bảng state_histories:JSON{
+  "project_id": "VID_2607_ANIME01",
+  "from_state": "GEN_IMAGE_DAY_1",
+  "to_state": "GEN_IMAGE_DAY_2",
+  "time_spent_minutes": 60,
+  "context_payload": {
+    "work_done": "Đã tạo xong 40 ảnh từ Shot_01 đến Shot_40 bằng Leonardo.ai",
+    "output_url": "https://drive.google.com/drive/folders/xyz...",
+    "notes_for_next": "Nhân vật chính đang giữ style Anime XL. Đoạn Shot 12 bị lỗi tay trái đã fix lại ở file Shot_12_v2.png. Ca sau bắt đầu từ Prompt số 41."
+  }
+}
+📡 Danh Sách API Cốt Lõi (API Endpoints Overview)MethodEndpointMô TảGET/api/v1/projectsLấy danh sách dự án (Kanban / List View)POST/api/v1/projectsKhởi tạo dự án video mớiGET/api/v1/projects/{id}Chi tiết dự án + Bối cảnh ca làm việc gần nhấtPOST/api/v1/projects/{id}/claimNhận ca làm việc (Lock task chống đụng hàng)POST/api/v1/projects/{id}/shift-submitNộp ca, lưu Context Payload và Chuyển Trạng TháiGET/api/v1/projects/{id}/historiesXem toàn bộ nhật ký bàn giao (State Logs / Timeline)
