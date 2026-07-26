@@ -79,3 +79,6 @@ SESSION_ENCRYPT = "false"
 SESSION_LIFETIME = "120"
 SESSION_PATH = "/"
 ASSET_URL = ""
+
+[deployment]
+deploymentTarget = "cloudrun"

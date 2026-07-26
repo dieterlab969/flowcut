@@ -1,5 +1,6 @@
 import React from 'react';
-import { CheckCircle, Circle } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { ProjectState } from '../Types';
 import { STATE_ORDER, STATE_LABELS } from '../Types';
 
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export default function StateTimeline({ currentState }: Props) {
+    const { t } = useTranslation();
     const currentIndex = STATE_ORDER.indexOf(currentState);
 
     return (
@@ -15,7 +17,6 @@ export default function StateTimeline({ currentState }: Props) {
             {STATE_ORDER.map((state, i) => {
                 const done    = i < currentIndex;
                 const active  = i === currentIndex;
-                const pending = i > currentIndex;
 
                 return (
                     <React.Fragment key={state}>
@@ -47,7 +48,7 @@ export default function StateTimeline({ currentState }: Props) {
                                         : 'text-gray-600'
                                 }`}
                             >
-                                {STATE_LABELS[state]}
+                                {t(STATE_LABELS[state])}
                             </span>
                         </div>
 

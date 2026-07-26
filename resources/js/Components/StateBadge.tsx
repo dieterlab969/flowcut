@@ -1,4 +1,5 @@
 import React from 'react';
+import { useTranslation } from 'react-i18next';
 import type { ProjectState } from '../Types';
 import { STATE_LABELS } from '../Types';
 
@@ -18,9 +19,10 @@ const COLOR_MAP: Record<ProjectState, string> = {
 };
 
 export default function StateBadge({ state }: Props) {
+    const { t } = useTranslation();
     return (
         <span className={`inline-block rounded px-2 py-0.5 text-xs font-medium ${COLOR_MAP[state]}`}>
-            {STATE_LABELS[state]}
+            {t(STATE_LABELS[state])}
         </span>
     );
 }

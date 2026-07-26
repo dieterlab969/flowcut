@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Send } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { Project } from '../Types';
 import { STATE_LABELS } from '../Types';
 
@@ -17,6 +18,7 @@ interface Props {
 }
 
 export default function ShiftModal({ project, onClose, onSubmit }: Props) {
+    const { t } = useTranslation();
     const [timeSpent, setTimeSpent]         = useState('');
     const [workDone, setWorkDone]           = useState('');
     const [outputUrl, setOutputUrl]         = useState('');
@@ -37,7 +39,7 @@ export default function ShiftModal({ project, onClose, onSubmit }: Props) {
         setError('');
 
         if (!timeSpent || !workDone) {
-            setError('Time spent and work done are required.');
+            setError(t('Time spent and work done are required.'));
             return;
         }
 
@@ -53,7 +55,7 @@ export default function ShiftModal({ project, onClose, onSubmit }: Props) {
             });
             onClose();
         } catch (err: any) {
-            setError(err?.response?.data?.message ?? 'Submission failed.');
+            setError(err?.response?.data?.message ?? t('Submission failed.'));
         } finally {
             setSubmitting(false);
         }
@@ -65,11 +67,11 @@ export default function ShiftModal({ project, onClose, onSubmit }: Props) {
                 {/* Header */}
                 <div className="mb-5 flex items-start justify-between">
                     <div>
-                        <h2 className="text-lg font-semibold text-gray-100">Submit Shift</h2>
+                        <h2 className="text-lg font-semibold text-gray-100">{t('Submit Shift')}</h2>
                         <p className="mt-0.5 text-sm text-gray-500">
                             <span className="text-gray-300">{project.title}</span>
-                            {' '}— advancing to{' '}
-                            <span className="font-medium text-violet-400">{nextStateLabel}</span>
+                            {' '}— {t('advancing to')}{' '}
+                            <span className="font-medium text-violet-400">{t(nextStateLabel)}</span>
                         </p>
                     </div>
                     <button
@@ -84,14 +86,14 @@ export default function ShiftModal({ project, onClose, onSubmit }: Props) {
                     {/* Time spent */}
                     <div>
                         <label className="mb-1.5 block text-sm font-medium text-gray-300">
-                            Time Spent (minutes) <span className="text-red-400">*</span>
+                            {t('Time Spent (minutes)')} <span className="text-red-400">*</span>
                         </label>
                         <input
                             type="number"
                             min="1"
                             value={timeSpent}
                             onChange={(e) => setTimeSpent(e.target.value)}
-                            placeholder="e.g. 60"
+                            placeholder={t('e.g. 60')}
                             className="w-full rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-100 placeholder-gray-600 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
                         />
                     </div>
@@ -99,13 +101,13 @@ export default function ShiftModal({ project, onClose, onSubmit }: Props) {
                     {/* Work done */}
                     <div>
                         <label className="mb-1.5 block text-sm font-medium text-gray-300">
-                            Work Done <span className="text-red-400">*</span>
+                            {t('Work Done')} <span className="text-red-400">*</span>
                         </label>
                         <textarea
                             rows={3}
                             value={workDone}
                             onChange={(e) => setWorkDone(e.target.value)}
-                            placeholder="Describe what you completed this shift…"
+                            placeholder={t('Describe what you completed this shift…')}
                             className="w-full resize-none rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-100 placeholder-gray-600 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
                         />
                     </div>
@@ -113,7 +115,7 @@ export default function ShiftModal({ project, onClose, onSubmit }: Props) {
                     {/* Output URL */}
                     <div>
                         <label className="mb-1.5 block text-sm font-medium text-gray-300">
-                            Output URL <span className="text-gray-600">(optional)</span>
+                            {t('Output URL')} <span className="text-gray-600">{t('(optional)')}</span>
                         </label>
                         <input
                             type="url"
@@ -127,13 +129,13 @@ export default function ShiftModal({ project, onClose, onSubmit }: Props) {
                     {/* Notes for next shift */}
                     <div>
                         <label className="mb-1.5 block text-sm font-medium text-gray-300">
-                            Notes for Next Shift <span className="text-gray-600">(optional)</span>
+                            {t('Notes for Next Shift')} <span className="text-gray-600">{t('(optional)')}</span>
                         </label>
                         <textarea
                             rows={3}
                             value={notesForNext}
                             onChange={(e) => setNotesForNext(e.target.value)}
-                            placeholder="Context the next operator needs to know…"
+                            placeholder={t('Context the next operator needs to know…')}
                             className="w-full resize-none rounded-lg border border-gray-700 bg-gray-900 px-3 py-2 text-sm text-gray-100 placeholder-gray-600 outline-none focus:border-violet-500 focus:ring-1 focus:ring-violet-500"
                         />
                     </div>
@@ -152,7 +154,7 @@ export default function ShiftModal({ project, onClose, onSubmit }: Props) {
                             onClick={onClose}
                             className="rounded-lg border border-gray-700 px-4 py-2 text-sm text-gray-400 transition-colors hover:border-gray-500 hover:text-gray-300"
                         >
-                            Cancel
+                            {t('Cancel')}
                         </button>
                         <button
                             type="submit"
@@ -160,7 +162,7 @@ export default function ShiftModal({ project, onClose, onSubmit }: Props) {
                             className="flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-500 disabled:opacity-50"
                         >
                             <Send className="h-4 w-4" />
-                            {submitting ? 'Submitting…' : 'Submit Shift'}
+                            {submitting ? t('Submitting…') : t('Submit Shift')}
                         </button>
                     </div>
                 </form>

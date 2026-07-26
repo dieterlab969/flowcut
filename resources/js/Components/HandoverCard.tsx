@@ -1,5 +1,6 @@
 import React from 'react';
 import { ExternalLink, MessageSquare, Clock, User } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { StateHistoryEntry } from '../Types';
 import { STATE_LABELS } from '../Types';
 
@@ -8,6 +9,7 @@ interface Props {
 }
 
 export default function HandoverCard({ entry }: Props) {
+    const { t } = useTranslation();
     const { context_payload: ctx } = entry;
 
     return (
@@ -16,11 +18,11 @@ export default function HandoverCard({ entry }: Props) {
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2 text-sm">
                     <span className="font-medium text-gray-300">
-                        {STATE_LABELS[entry.from_state]}
+                        {t(STATE_LABELS[entry.from_state])}
                     </span>
                     <span className="text-gray-600">→</span>
                     <span className="font-semibold text-gray-100">
-                        {STATE_LABELS[entry.to_state]}
+                        {t(STATE_LABELS[entry.to_state])}
                     </span>
                 </div>
                 <div className="flex items-center gap-3 text-xs text-gray-500">
@@ -30,7 +32,7 @@ export default function HandoverCard({ entry }: Props) {
                     </span>
                     <span className="flex items-center gap-1">
                         <User className="h-3 w-3" />
-                        {entry.operator?.name ?? 'Unknown'}
+                        {entry.operator?.name ?? t('Unknown')}
                     </span>
                     <span>{new Date(entry.submitted_at).toLocaleString()}</span>
                 </div>
@@ -39,7 +41,7 @@ export default function HandoverCard({ entry }: Props) {
             {/* Work done */}
             <div className="mb-3">
                 <p className="mb-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
-                    Work Done
+                    {t('Work Done')}
                 </p>
                 <p className="text-sm text-gray-200">{ctx.work_done}</p>
             </div>
@@ -49,7 +51,7 @@ export default function HandoverCard({ entry }: Props) {
                 <div className="mb-3 rounded-lg border border-amber-800/40 bg-amber-900/10 p-3">
                     <p className="mb-1 flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-amber-500">
                         <MessageSquare className="h-3 w-3" />
-                        Notes for Next Shift
+                        {t('Notes for Next Shift')}
                     </p>
                     <p className="text-sm text-amber-200">{ctx.notes_for_next}</p>
                 </div>
@@ -64,7 +66,7 @@ export default function HandoverCard({ entry }: Props) {
                     className="inline-flex items-center gap-1.5 text-xs text-blue-400 underline-offset-2 hover:underline"
                 >
                     <ExternalLink className="h-3 w-3" />
-                    View Output
+                    {t('View Output')}
                 </a>
             )}
         </div>

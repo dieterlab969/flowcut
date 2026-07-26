@@ -1,17 +1,20 @@
 import React, { useEffect, useState } from 'react';
 import { Plus, Film, LogOut, LayoutGrid, List } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useAuth } from '../Contexts/AuthContext';
 import client from '../api/client';
 import type { Project } from '../Types';
 import KanbanBoard from '../Components/KanbanBoard';
 import StateBadge from '../Components/StateBadge';
 import NewProjectModal from '../Components/NewProjectModal';
+import LanguageSwitcher from '../Components/LanguageSwitcher';
 
 type ViewMode = 'kanban' | 'list';
 
 export default function Dashboard() {
     const { user, logout }          = useAuth();
+    const { t }                     = useTranslation();
     const [projects, setProjects]   = useState<Project[]>([]);
     const [loading, setLoading]     = useState(true);
     const [view, setView]           = useState<ViewMode>('kanban');
@@ -43,6 +46,9 @@ export default function Dashboard() {
 
                     {/* Actions */}
                     <div className="flex items-center gap-3">
+                        {/* Language switcher */}
+                        <LanguageSwitcher />
+
                         {/* View toggle */}
                         <div className="flex rounded-lg border border-gray-800 bg-gray-900 p-1">
                             <button
@@ -64,7 +70,7 @@ export default function Dashboard() {
                             className="flex items-center gap-1.5 rounded-lg bg-violet-600 px-3 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-500"
                         >
                             <Plus className="h-4 w-4" />
-                            New Project
+                            {t('New Project')}
                         </button>
 
                         <div className="flex items-center gap-2 border-l border-gray-800 pl-3">
@@ -72,7 +78,7 @@ export default function Dashboard() {
                             <button
                                 onClick={logout}
                                 className="rounded-lg p-1.5 text-gray-500 transition-colors hover:bg-gray-800 hover:text-gray-300"
-                                title="Sign out"
+                                title={t('Sign out')}
                             >
                                 <LogOut className="h-4 w-4" />
                             </button>
@@ -86,14 +92,14 @@ export default function Dashboard() {
                 <div className="mx-auto max-w-screen-2xl">
                     {/* Stats bar */}
                     <div className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                        <StatCard label="Total Projects" value={projects.length} />
-                        <StatCard label="In Progress" value={projects.filter(p => p.state !== 'DRAFT' && p.state !== 'PUBLISHED').length} />
-                        <StatCard label="Claimed" value={projects.filter(p => p.is_claimed).length} />
-                        <StatCard label="Published" value={projects.filter(p => p.state === 'PUBLISHED').length} />
+                        <StatCard label={t('Total Projects')} value={projects.length} />
+                        <StatCard label={t('In Progress')} value={projects.filter(p => p.state !== 'DRAFT' && p.state !== 'PUBLISHED').length} />
+                        <StatCard label={t('Claimed')} value={projects.filter(p => p.is_claimed).length} />
+                        <StatCard label={t('Published')} value={projects.filter(p => p.state === 'PUBLISHED').length} />
                     </div>
 
                     {loading ? (
-                        <div className="flex items-center justify-center py-24 text-gray-600">Loading projects…</div>
+                        <div className="flex items-center justify-center py-24 text-gray-600">{t('Loading projects…')}</div>
                     ) : projects.length === 0 ? (
                         <EmptyState onNew={() => setShowNew(true)} />
                     ) : view === 'kanban' ? (
@@ -124,16 +130,17 @@ function StatCard({ label, value }: { label: string; value: number }) {
 }
 
 function ListView({ projects }: { projects: Project[] }) {
+    const { t } = useTranslation();
     return (
         <div className="overflow-hidden rounded-xl border border-gray-800">
             <table className="w-full text-sm">
                 <thead>
                     <tr className="border-b border-gray-800 bg-gray-900 text-left text-xs text-gray-500">
-                        <th className="px-4 py-3 font-medium">Project ID</th>
-                        <th className="px-4 py-3 font-medium">Title</th>
-                        <th className="px-4 py-3 font-medium">State</th>
-                        <th className="px-4 py-3 font-medium">Claimed By</th>
-                        <th className="px-4 py-3 font-medium">Updated</th>
+                        <th className="px-4 py-3 font-medium">{t('Project ID')}</th>
+                        <th className="px-4 py-3 font-medium">{t('Title')}</th>
+                        <th className="px-4 py-3 font-medium">{t('State')}</th>
+                        <th className="px-4 py-3 font-medium">{t('Claimed By')}</th>
+                        <th className="px-4 py-3 font-medium">{t('Updated')}</th>
                     </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-800 bg-gray-950">
@@ -157,17 +164,18 @@ function ListView({ projects }: { projects: Project[] }) {
 }
 
 function EmptyState({ onNew }: { onNew: () => void }) {
+    const { t } = useTranslation();
     return (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-gray-800 py-20 text-center">
             <Film className="mb-4 h-12 w-12 text-gray-700" />
-            <h3 className="text-lg font-semibold text-gray-300">No projects yet</h3>
-            <p className="mt-1 text-sm text-gray-500">Create your first video production project to get started.</p>
+            <h3 className="text-lg font-semibold text-gray-300">{t('No projects yet')}</h3>
+            <p className="mt-1 text-sm text-gray-500">{t('Create your first video production project to get started.')}</p>
             <button
                 onClick={onNew}
                 className="mt-5 flex items-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white hover:bg-violet-500"
             >
                 <Plus className="h-4 w-4" />
-                New Project
+                {t('New Project')}
             </button>
         </div>
     );

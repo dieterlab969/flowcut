@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Film, Lock, User, Clock } from 'lucide-react';
+import { Film, Lock } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { Project, ProjectState } from '../Types';
 import { STATE_ORDER, STATE_LABELS } from '../Types';
 import StateBadge from './StateBadge';
@@ -21,6 +22,7 @@ const STATE_COLORS: Record<ProjectState, string> = {
 };
 
 export default function KanbanBoard({ projects }: Props) {
+    const { t } = useTranslation();
     const columns = STATE_ORDER.map((state) => ({
         state,
         label:    STATE_LABELS[state],
@@ -34,7 +36,7 @@ export default function KanbanBoard({ projects }: Props) {
                     {/* Column header */}
                     <div className={`mb-3 flex items-center justify-between rounded-lg border-l-4 bg-gray-900 px-3 py-2 ${STATE_COLORS[state]}`}>
                         <span className="text-xs font-semibold uppercase tracking-wider text-gray-300">
-                            {label}
+                            {t(label)}
                         </span>
                         <span className="rounded-full bg-gray-800 px-2 py-0.5 text-xs text-gray-400">
                             {cards.length}
@@ -45,7 +47,7 @@ export default function KanbanBoard({ projects }: Props) {
                     <div className="flex flex-col gap-2">
                         {cards.length === 0 && (
                             <div className="rounded-lg border border-dashed border-gray-800 px-3 py-4 text-center text-xs text-gray-600">
-                                No projects
+                                {t('No projects')}
                             </div>
                         )}
                         {cards.map((project) => (
@@ -59,6 +61,7 @@ export default function KanbanBoard({ projects }: Props) {
 }
 
 function ProjectCard({ project }: { project: Project }) {
+    const { t } = useTranslation();
     return (
         <Link
             to={`/projects/${project.id}`}
@@ -82,7 +85,7 @@ function ProjectCard({ project }: { project: Project }) {
             {project.is_claimed && (
                 <div className="mt-2 flex items-center gap-1 text-xs text-amber-400">
                     <Lock className="h-3 w-3" />
-                    <span>{project.claimed_by?.name ?? 'Claimed'}</span>
+                    <span>{project.claimed_by?.name ?? t('Claimed')}</span>
                 </div>
             )}
 
