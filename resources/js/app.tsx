@@ -1,78 +1,38 @@
-import React, { useState, useEffect } from 'react';
-import ReactDOM from 'react-dom/client';
-import { GoogleReCaptchaProvider } from 'react-google-recaptcha-v3';
-import { RecaptchaConfigContext } from './components/App';
-import TemplateApp from './template/App';
-import PWAInstallBanner from './components/PWAInstallBanner';
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { AuthProvider, useAuth } from './Contexts/AuthContext';
+import Login from './Pages/Login';
+import Dashboard from './Pages/Dashboard';
+import ProjectDetail from './Pages/ProjectDetail';
+import '../css/app.css';
 
-interface AppConfig {
-  recaptcha_enabled: boolean;
-  recaptcha_site_key?: string;
+function PrivateRoute({ children }: { children: React.ReactNode }) {
+    const { user, loading } = useAuth();
+    if (loading) return <div className="flex h-full items-center justify-center text-gray-400">Loading…</div>;
+    return user ? <>{children}</> : <Navigate to="/login" replace />;
 }
 
-function AppWrapper() {
-  const [config, setConfig] = useState<AppConfig | null>(null);
-  const [loading, setLoading] = useState(true);
+function PublicRoute({ children }: { children: React.ReactNode }) {
+    const { user, loading } = useAuth();
+    if (loading) return <div className="flex h-full items-center justify-center text-gray-400">Loading…</div>;
+    return user ? <Navigate to="/" replace /> : <>{children}</>;
+}
 
-  useEffect(() => {
-    fetch('/api/auth/config', { headers: { Accept: 'application/json' } })
-      .then(res => res.json())
-      .then(data => {
-        if (data.success) {
-          setConfig(data.config as AppConfig);
-        } else {
-          setConfig({ recaptcha_enabled: false });
-        }
-      })
-      .catch(() => {
-        setConfig({ recaptcha_enabled: false });
-      })
-      .finally(() => setLoading(false));
-  }, []);
-
-  if (loading) {
+function App() {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '100vh' }}>
-        <div style={{ width: '40px', height: '40px', border: '4px solid #ddd6fe', borderTopColor: '#7B51F1', borderRadius: '50%', animation: 'spin 0.9s linear infinite' }} />
-        <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-      </div>
+        <AuthProvider>
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
+                    <Route path="/" element={<PrivateRoute><Dashboard /></PrivateRoute>} />
+                    <Route path="/projects/:id" element={<PrivateRoute><ProjectDetail /></PrivateRoute>} />
+                    <Route path="*" element={<Navigate to="/" replace />} />
+                </Routes>
+            </BrowserRouter>
+        </AuthProvider>
     );
-  }
-
-  const recaptchaEnabled = config?.recaptcha_enabled ?? false;
-  const recaptchaSiteKey = config?.recaptcha_site_key ?? '';
-
-  const content = (
-    <RecaptchaConfigContext.Provider value={{ enabled: recaptchaEnabled }}>
-      <TemplateApp />
-      <PWAInstallBanner />
-    </RecaptchaConfigContext.Provider>
-  );
-
-  if (recaptchaEnabled && recaptchaSiteKey) {
-    return (
-      <GoogleReCaptchaProvider reCaptchaKey={recaptchaSiteKey}>
-        {content}
-      </GoogleReCaptchaProvider>
-    );
-  }
-
-  return content;
 }
 
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker
-      .register('/sw.js', { scope: '/' })
-      .then((reg) => {
-        setInterval(() => reg.update(), 60_000);
-      })
-      .catch((err) => console.warn('[SW] Registration failed:', err));
-  });
-}
-
-ReactDOM.createRoot(document.getElementById('app') as HTMLElement).render(
-  <React.StrictMode>
-    <AppWrapper />
-  </React.StrictMode>
-);
+const root = createRoot(document.getElementById('app')!);
+root.render(<App />);

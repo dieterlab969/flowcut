@@ -1,33 +1,14 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "flowcut/flowcut",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
-    "keywords": ["laravel", "framework"],
+    "description": "FlowCut — Asynchronous Video Production Pipeline",
     "license": "MIT",
-    "repositories": [
-        {
-            "type": "composer",
-            "url": "https://wpackagist.org"
-        }
-    ],
     "require": {
         "php": "^8.2",
-        "darryldecode/cart": "^4.2",
-        "dedoc/scramble": "^0.13.27",
-        "google/analytics-data": "^0.23.1",
-        "intervention/image": "^3.11",
-        "intervention/image-laravel": "^1.5",
-        "johnpbloch/wordpress": "^6.7",
         "laravel/framework": "^12.0",
-        "laravel/socialite": "^5.28",
         "laravel/tinker": "^2.10.1",
-        "payos/payos": "^2.0",
-        "spatie/laravel-sitemap": "^7.3",
-        "srmklive/paypal": "^3.1",
-        "stevebauman/location": "^7.6",
-        "tymon/jwt-auth": "^2.2",
-        "wpackagist-plugin/jwt-authentication-for-wp-rest-api": "^1.4"
+        "tymon/jwt-auth": "^2.2"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -60,13 +41,13 @@
             "@php artisan route:clear",
             "@php artisan cache:clear",
             "@php artisan migrate --force",
-            "@php artisan storage:link",
+            "@php artisan db:seed --force",
             "npm install",
             "npm run build"
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,queue,logs,vite --kill-others"
+            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185\" \"php artisan serve\" \"php artisan pail --timeout=0\" \"npm run dev\" --names=server,logs,vite --kill-others"
         ],
         "test": [
             "@php artisan config:clear --ansi",
@@ -86,19 +67,11 @@
             "@php artisan key:generate --ansi",
             "@php -r \"file_exists('database/database.sqlite') || touch('database/database.sqlite');\"",
             "@php artisan migrate --graceful --ansi"
-        ],
-        "pre-package-uninstall": [
-            "Illuminate\\Foundation\\ComposerScripts::prePackageUninstall"
         ]
     },
     "extra": {
         "laravel": {
             "dont-discover": []
-        },
-        "wordpress-install-dir": "public/wordpress",
-        "installer-paths": {
-            "public/wordpress/wp-content/plugins/{$name}/": ["type:wordpress-plugin"],
-            "public/wordpress/wp-content/themes/{$name}/": ["type:wordpress-theme"]
         }
     },
     "config": {
@@ -107,9 +80,7 @@
         "sort-packages": true,
         "allow-plugins": {
             "pestphp/pest-plugin": true,
-            "php-http/discovery": true,
-            "johnpbloch/wordpress-core-installer": true,
-            "composer/installers": true
+            "php-http/discovery": true
         }
     },
     "minimum-stability": "stable",
