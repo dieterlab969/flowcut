@@ -33,15 +33,15 @@
     },
     "scripts": {
         "setup": [
-            "composer install",
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
-            "@php artisan key:generate",
-            "@php artisan jwt:secret",
-            "@php artisan config:clear",
-            "@php artisan route:clear",
-            "@php artisan cache:clear",
-            "@php artisan migrate --force",
-            "@php artisan db:seed --force",
+            "@php -r \"$p=realpath('database').'/database.sqlite'; file_exists($p)||touch($p); $e=file_get_contents('.env'); $e=preg_replace('/^DB_DATABASE=.*/m','DB_DATABASE='.$p,$e); file_put_contents('.env',$e); echo 'SQLite ready: '.$p.PHP_EOL;\"",
+            "@php artisan key:generate --ansi",
+            "@php artisan jwt:secret --ansi",
+            "@php artisan config:clear --ansi",
+            "@php artisan route:clear --ansi",
+            "@php artisan cache:clear --ansi",
+            "@php artisan migrate --force --ansi",
+            "@php artisan db:seed --force --ansi",
             "npm install",
             "npm run build"
         ],
