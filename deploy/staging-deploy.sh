@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-APP_DIR="${APP_DIR:-/var/www/kenfinly}"
+APP_DIR="${APP_DIR:-/var/www/flowcut}"
 DEPLOY_BRANCH="${DEPLOY_BRANCH:-staging}"
 
 cd "$APP_DIR"
@@ -35,10 +35,6 @@ else
     npm install
 fi
 npm run build
-
-if [ -x ./install-wp.sh ]; then
-    ./install-wp.sh
-fi
 
 php8.2 artisan optimize:clear
 php8.2 artisan storage:link || true
