@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/da3ceaba6be06c0d.css","style"]
+:HL["/css/bootstrap.min.css","style",{"type":"text/css"}]
+:HL["/css/plugins.css","style",{"type":"text/css"}]
+:HL["/css/swiper.css","style",{"type":"text/css"}]
+:HL["/css/style.css","style",{"type":"text/css"}]
+:HL["/css/colors/scheme-01.css","style",{"type":"text/css"}]
+:HL["/images/logo-white.webp","image"]
+:HL["/images/misc/l2.webp","image"]
+0:{"buildId":"Mhe-GQ-iIMkkTJRSxpF3K","tree":{"name":"","paramType":null,"paramKey":"","hasRuntimePrefetch":false,"slots":{"children":{"name":"services","paramType":null,"paramKey":"services","hasRuntimePrefetch":false,"slots":{"children":{"name":"cosmetic-dentistry","paramType":null,"paramKey":"cosmetic-dentistry","hasRuntimePrefetch":false,"slots":{"children":{"name":"__PAGE__","paramType":null,"paramKey":"__PAGE__","hasRuntimePrefetch":false,"slots":null,"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":false}},"isRootLayout":true},"staleTime":300}
