@@ -28,7 +28,7 @@ outputType = "webview"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "php -S 0.0.0.0:5000 server.php"
+args = "bash scripts/bootstrap.sh && php -S 0.0.0.0:5000 server.php"
 waitForPort = 5000
 
 [[ports]]
