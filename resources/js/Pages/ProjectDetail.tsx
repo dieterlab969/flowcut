@@ -51,7 +51,10 @@ export default function ProjectDetail() {
 
     if (loading) {
         return (
-            <div className="flex min-h-full items-center justify-center bg-gray-950 text-gray-500">
+            <div
+                className="flex min-h-full items-center justify-center text-sm"
+                style={{ background: '#000A5B', color: 'rgba(255,255,255,.35)' }}
+            >
                 {t('Loading…')}
             </div>
         );
@@ -59,7 +62,10 @@ export default function ProjectDetail() {
 
     if (!project) {
         return (
-            <div className="flex min-h-full items-center justify-center bg-gray-950 text-gray-500">
+            <div
+                className="flex min-h-full items-center justify-center text-sm"
+                style={{ background: '#000A5B', color: 'rgba(255,255,255,.35)' }}
+            >
                 {t('Project not found.')}
             </div>
         );
@@ -71,37 +77,62 @@ export default function ProjectDetail() {
     const canSubmitShift = isMyClaim && !isTerminal;
 
     return (
-        <div className="min-h-full bg-gray-950">
-            {/* Header */}
-            <header className="sticky top-0 z-10 border-b border-gray-800 bg-gray-950/90 backdrop-blur-sm">
+        <div className="min-h-full" style={{ background: '#000A5B' }}>
+
+            {/* ── Header ─────────────────────────────────────────────────── */}
+            <header
+                className="sticky top-0 z-10 backdrop-blur-md"
+                style={{
+                    background: 'rgba(0,10,91,.92)',
+                    borderBottom: '1px solid rgba(255,255,255,.08)',
+                }}
+            >
                 <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-6 py-3">
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3">
                         <Link
                             to="/"
-                            className="flex items-center gap-1.5 text-sm text-gray-500 transition-colors hover:text-gray-300"
+                            className="flex items-center gap-1.5 text-sm transition-colors hover:text-white"
+                            style={{ color: 'rgba(255,255,255,.5)' }}
                         >
                             <ArrowLeft className="h-4 w-4" />
                             {t('Dashboard')}
                         </Link>
-                        <span className="text-gray-700">/</span>
-                        <span className="font-mono text-sm text-gray-400">{project.project_id}</span>
+                        <span style={{ color: 'rgba(255,255,255,.2)' }}>/</span>
+                        <span
+                            className="font-mono text-sm"
+                            style={{ color: '#4A7CD2' }}
+                        >
+                            {project.project_id}
+                        </span>
                     </div>
                     <LanguageSwitcher />
                 </div>
             </header>
 
-            <main className="mx-auto max-w-4xl px-6 py-8">
-                {/* Title row */}
-                <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
+            <main className="mx-auto max-w-4xl px-6 py-10">
+
+                {/* ── Title row ──────────────────────────────────────────── */}
+                <div className="mb-10 flex flex-wrap items-start justify-between gap-6">
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-100">{project.title}</h1>
+                        <span className="fc-subtitle">{t('Project Overview')}</span>
+                        <h1
+                            className="text-3xl font-bold text-white"
+                            style={{ fontFamily: "'Urbanist', sans-serif", letterSpacing: '-0.02em' }}
+                        >
+                            {project.title}
+                        </h1>
                         {project.description && (
-                            <p className="mt-1 text-sm text-gray-500">{project.description}</p>
+                            <p className="mt-2 text-sm" style={{ color: 'rgba(255,255,255,.5)' }}>
+                                {project.description}
+                            </p>
                         )}
-                        <div className="mt-2 flex items-center gap-2">
+                        <div className="mt-3 flex items-center gap-3">
                             <StateBadge state={project.state} />
                             {project.is_claimed && (
-                                <span className="flex items-center gap-1 text-xs text-amber-400">
+                                <span
+                                    className="flex items-center gap-1.5 text-xs font-medium"
+                                    style={{ color: '#EAA638' }}
+                                >
                                     <Lock className="h-3 w-3" />
                                     {isMyClaim
                                         ? t('Claimed by you')
@@ -114,13 +145,13 @@ export default function ProjectDetail() {
                     {/* Shift actions */}
                     <div className="flex flex-col items-end gap-2">
                         {actionError && (
-                            <p className="text-xs text-red-400">{actionError}</p>
+                            <p className="text-xs" style={{ color: '#e7505a' }}>{actionError}</p>
                         )}
                         {canClaim && (
                             <button
                                 onClick={handleClaim}
                                 disabled={claiming}
-                                className="flex items-center gap-1.5 rounded-lg border border-gray-700 px-4 py-2 text-sm font-medium text-gray-300 transition-colors hover:border-gray-500 hover:text-white disabled:opacity-50"
+                                className="fc-btn-outline"
                             >
                                 <Unlock className="h-4 w-4" />
                                 {claiming ? t('Claiming…') : t('Claim Shift')}
@@ -129,43 +160,80 @@ export default function ProjectDetail() {
                         {canSubmitShift && (
                             <button
                                 onClick={() => setShowShift(true)}
-                                className="flex items-center gap-1.5 rounded-lg bg-violet-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-violet-500"
+                                className="fc-btn-primary"
                             >
                                 <Send className="h-4 w-4" />
                                 {t('Submit Shift')}
                             </button>
                         )}
                         {isTerminal && (
-                            <span className="rounded-lg bg-emerald-900/30 px-3 py-2 text-sm font-medium text-emerald-400">
+                            <span
+                                className="rounded-lg px-4 py-2 text-sm font-semibold"
+                                style={{
+                                    background: 'rgba(34,197,94,.12)',
+                                    color: '#22c55e',
+                                    border: '1px solid rgba(34,197,94,.25)',
+                                }}
+                            >
                                 {t('✓ Published')}
                             </span>
                         )}
                     </div>
                 </div>
 
-                {/* Pipeline timeline */}
-                <section className="mb-8 rounded-xl border border-gray-800 bg-gray-900 p-5">
-                    <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider text-gray-500">{t('Pipeline')}</h2>
+                {/* ── Pipeline timeline ───────────────────────────────────── */}
+                <section
+                    className="mb-8 rounded-[20px] p-6"
+                    style={{
+                        background: '#071630',
+                        border: '1px solid rgba(255,255,255,.08)',
+                    }}
+                >
+                    <span className="fc-subtitle">{t('Pipeline')}</span>
+                    <h2
+                        className="mb-5 text-base font-semibold text-white"
+                        style={{ fontFamily: "'Urbanist', sans-serif" }}
+                    >
+                        {t('Production Stages')}
+                    </h2>
                     <StateTimeline currentState={project.state} />
                 </section>
 
-                {/* Latest context */}
+                {/* ── Latest context ──────────────────────────────────────── */}
                 {project.latest_context && (
                     <section className="mb-8">
-                        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-500">
+                        <span className="fc-subtitle">{t('Current Handover')}</span>
+                        <h2
+                            className="mb-4 text-base font-semibold text-white"
+                            style={{ fontFamily: "'Urbanist', sans-serif" }}
+                        >
                             {t('Latest Handover Context')}
                         </h2>
-                        <div className="rounded-xl border border-violet-800/30 bg-violet-900/5 p-4">
-                            <div className="mb-2">
-                                <p className="text-xs font-semibold uppercase tracking-wider text-gray-500">{t('Work Done')}</p>
-                                <p className="mt-1 text-sm text-gray-200">{project.latest_context.work_done}</p>
+                        <div
+                            className="rounded-[20px] p-6"
+                            style={{
+                                background: 'rgba(74,124,210,.08)',
+                                border: '1px solid rgba(74,124,210,.2)',
+                            }}
+                        >
+                            <div className="mb-4">
+                                <p className="fc-subtitle mb-1">{t('Work Done')}</p>
+                                <p className="text-sm text-white/80">{project.latest_context.work_done}</p>
                             </div>
                             {project.latest_context.notes_for_next && (
-                                <div className="mt-3 rounded-lg border border-amber-800/30 bg-amber-900/10 p-3">
-                                    <p className="text-xs font-semibold uppercase tracking-wider text-amber-500">
+                                <div
+                                    className="mb-4 rounded-xl p-4"
+                                    style={{
+                                        background: 'rgba(234,166,56,.07)',
+                                        border: '1px solid rgba(234,166,56,.25)',
+                                    }}
+                                >
+                                    <p className="fc-subtitle mb-1" style={{ color: '#EAA638' }}>
                                         {t('Notes for Next Shift')}
                                     </p>
-                                    <p className="mt-1 text-sm text-amber-200">{project.latest_context.notes_for_next}</p>
+                                    <p className="text-sm" style={{ color: 'rgba(234,166,56,.9)' }}>
+                                        {project.latest_context.notes_for_next}
+                                    </p>
                                 </div>
                             )}
                             {project.latest_context.output_url && (
@@ -173,7 +241,8 @@ export default function ProjectDetail() {
                                     href={project.latest_context.output_url}
                                     target="_blank"
                                     rel="noopener noreferrer"
-                                    className="mt-3 inline-flex items-center gap-1 text-xs text-blue-400 underline-offset-2 hover:underline"
+                                    className="inline-flex items-center gap-1.5 text-sm font-medium transition-opacity hover:opacity-80"
+                                    style={{ color: '#4A7CD2' }}
                                 >
                                     {t('View Output →')}
                                 </a>
@@ -182,19 +251,35 @@ export default function ProjectDetail() {
                     </section>
                 )}
 
-                {/* State history */}
+                {/* ── State history ───────────────────────────────────────── */}
                 <section>
-                    <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-gray-500">
-                        {t('Handover Log ({{count}} entries)', { count: project.histories?.length ?? 0 })}
+                    <span className="fc-subtitle">{t('History')}</span>
+                    <h2
+                        className="mb-5 text-base font-semibold text-white"
+                        style={{ fontFamily: "'Urbanist', sans-serif" }}
+                    >
+                        {t('Handover Log')}{' '}
+                        <span
+                            className="ml-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold"
+                            style={{ background: 'rgba(74,124,210,.15)', color: '#4A7CD2' }}
+                        >
+                            {project.histories?.length ?? 0}
+                        </span>
                     </h2>
                     {project.histories && project.histories.length > 0 ? (
-                        <div className="flex flex-col gap-3">
+                        <div className="flex flex-col gap-4">
                             {project.histories.map((entry) => (
                                 <HandoverCard key={entry.id} entry={entry} />
                             ))}
                         </div>
                     ) : (
-                        <div className="rounded-xl border border-dashed border-gray-800 py-10 text-center text-sm text-gray-600">
+                        <div
+                            className="rounded-[20px] py-14 text-center text-sm"
+                            style={{
+                                border: '2px dashed rgba(255,255,255,.08)',
+                                color: 'rgba(255,255,255,.3)',
+                            }}
+                        >
                             {t('No shift history yet.')}
                         </div>
                     )}
