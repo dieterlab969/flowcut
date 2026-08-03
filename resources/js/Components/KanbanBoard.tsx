@@ -10,15 +10,16 @@ interface Props {
     projects: Project[];
 }
 
-const STATE_COLORS: Record<ProjectState, string> = {
-    DRAFT:            'border-gray-700',
-    SCRIPT_READY:     'border-blue-700',
-    GEN_IMAGE_DAY_1:  'border-violet-700',
-    GEN_IMAGE_DAY_2:  'border-violet-600',
-    GEN_IMAGE_DAY_3:  'border-violet-500',
-    EDITING_SUBTITLE: 'border-amber-600',
-    REVIEWING:        'border-orange-500',
-    PUBLISHED:        'border-emerald-600',
+/* Left-border accent per state — aligned to DNA palette */
+const STATE_BORDER: Record<ProjectState, string> = {
+    DRAFT:            'rgba(255,255,255,.2)',
+    SCRIPT_READY:     'rgba(74,124,210,.5)',
+    GEN_IMAGE_DAY_1:  'rgba(74,124,210,.7)',
+    GEN_IMAGE_DAY_2:  '#4A7CD2',
+    GEN_IMAGE_DAY_3:  '#4A7CD2',
+    EDITING_SUBTITLE: 'rgba(234,166,56,.7)',
+    REVIEWING:        '#EAA638',
+    PUBLISHED:        '#22c55e',
 };
 
 export default function KanbanBoard({ projects }: Props) {
@@ -34,11 +35,29 @@ export default function KanbanBoard({ projects }: Props) {
             {columns.map(({ state, label, projects: cards }) => (
                 <div key={state} className="min-w-[240px] w-60 flex-shrink-0">
                     {/* Column header */}
-                    <div className={`mb-3 flex items-center justify-between rounded-lg border-l-4 bg-gray-900 px-3 py-2 ${STATE_COLORS[state]}`}>
-                        <span className="text-xs font-semibold uppercase tracking-wider text-gray-300">
+                    <div
+                        className="mb-3 flex items-center justify-between rounded-xl px-3 py-2"
+                        style={{
+                            background: '#071630',
+                            borderLeft: `3px solid ${STATE_BORDER[state]}`,
+                            border: '1px solid rgba(255,255,255,.06)',
+                            borderLeftWidth: '3px',
+                            borderLeftColor: STATE_BORDER[state],
+                        }}
+                    >
+                        <span
+                            className="text-xs font-semibold uppercase tracking-wider"
+                            style={{ color: 'rgba(255,255,255,.6)' }}
+                        >
                             {t(label)}
                         </span>
-                        <span className="rounded-full bg-gray-800 px-2 py-0.5 text-xs text-gray-400">
+                        <span
+                            className="rounded-full px-2 py-0.5 text-xs font-semibold"
+                            style={{
+                                background: 'rgba(255,255,255,.06)',
+                                color: 'rgba(255,255,255,.4)',
+                            }}
+                        >
                             {cards.length}
                         </span>
                     </div>
@@ -46,7 +65,13 @@ export default function KanbanBoard({ projects }: Props) {
                     {/* Cards */}
                     <div className="flex flex-col gap-2">
                         {cards.length === 0 && (
-                            <div className="rounded-lg border border-dashed border-gray-800 px-3 py-4 text-center text-xs text-gray-600">
+                            <div
+                                className="rounded-xl px-3 py-5 text-center text-xs"
+                                style={{
+                                    border: '1px dashed rgba(255,255,255,.08)',
+                                    color: 'rgba(255,255,255,.25)',
+                                }}
+                            >
                                 {t('No projects')}
                             </div>
                         )}
@@ -65,16 +90,30 @@ function ProjectCard({ project }: { project: Project }) {
     return (
         <Link
             to={`/projects/${project.id}`}
-            className="block rounded-lg border border-gray-800 bg-gray-900 p-3 transition-colors hover:border-gray-600 hover:bg-gray-800"
+            className="block rounded-xl p-3 transition-all"
+            style={{
+                background: '#071630',
+                border: '1px solid rgba(255,255,255,.07)',
+            }}
+            onMouseEnter={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(74,124,210,.3)';
+                (e.currentTarget as HTMLElement).style.background  = '#0a1d42';
+            }}
+            onMouseLeave={e => {
+                (e.currentTarget as HTMLElement).style.borderColor = 'rgba(255,255,255,.07)';
+                (e.currentTarget as HTMLElement).style.background  = '#071630';
+            }}
         >
             {/* Project ID */}
-            <div className="mb-1 flex items-center gap-1.5">
-                <Film className="h-3 w-3 text-gray-500" />
-                <span className="font-mono text-xs text-gray-500">{project.project_id}</span>
+            <div className="mb-1.5 flex items-center gap-1.5">
+                <Film className="h-3 w-3" style={{ color: '#4A7CD2' }} />
+                <span className="font-mono text-xs" style={{ color: 'rgba(255,255,255,.35)' }}>
+                    {project.project_id}
+                </span>
             </div>
 
             {/* Title */}
-            <p className="mb-2 text-sm font-medium text-gray-100 leading-snug">
+            <p className="mb-2 text-sm font-medium leading-snug text-white">
                 {project.title}
             </p>
 
@@ -83,7 +122,10 @@ function ProjectCard({ project }: { project: Project }) {
 
             {/* Claimed indicator */}
             {project.is_claimed && (
-                <div className="mt-2 flex items-center gap-1 text-xs text-amber-400">
+                <div
+                    className="mt-2 flex items-center gap-1 text-xs font-medium"
+                    style={{ color: '#EAA638' }}
+                >
                     <Lock className="h-3 w-3" />
                     <span>{project.claimed_by?.name ?? t('Claimed')}</span>
                 </div>
@@ -91,7 +133,10 @@ function ProjectCard({ project }: { project: Project }) {
 
             {/* Latest context snippet */}
             {project.latest_context?.work_done && (
-                <p className="mt-2 line-clamp-2 text-xs text-gray-500">
+                <p
+                    className="mt-2 line-clamp-2 text-xs leading-relaxed"
+                    style={{ color: 'rgba(255,255,255,.35)' }}
+                >
                     {project.latest_context.work_done}
                 </p>
             )}
